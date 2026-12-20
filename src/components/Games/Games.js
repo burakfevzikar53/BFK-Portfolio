@@ -5,8 +5,11 @@ import { useTheme } from "../../context/ThemeContext";
 import Reveal from "../Reveal/Reveal";
 import { FaApple, FaGooglePlay, FaUnity, FaDragon } from "react-icons/fa";
 import { GiCastle, GiFactory, GiSoccerBall } from "react-icons/gi";
-import clovizPreview from "../../images/games/cloviz-preview.png";
-import clovizIcon from "../../images/games/cloviz-icon.png";
+import clovizIcon from "../../images/games/cloviz-icon-store.webp";
+import shot1 from "../../images/games/cloviz-shot-1.webp";
+import shot2 from "../../images/games/cloviz-shot-2.webp";
+import shot3 from "../../images/games/cloviz-shot-3.webp";
+import bloomLogo from "../../images/games/site-bloom-logo-sm.webp";
 
 const t = (en, tr) => ({ en, tr });
 
@@ -14,17 +17,17 @@ const featured = [
   {
     id: "cloviz",
     name: "Cloviz: Kabo Card Game",
-    status: { kind: "live", label: t("Live on both stores", "İki mağazada yayında") },
+    status: { kind: "live", label: t("Live · 5.0★ on the App Store", "Yayında · App Store'da 5.0★") },
     tagline: t(
       "A memory & strategy card game — remember your cards, bluff, and call KABO at the right moment.",
       "Hafıza ve strateji kart oyunu — kartlarını hatırla, blöf yap ve doğru anda KABO de."
     ),
-    image: clovizPreview,
+    shots: [shot1, shot2, shot3],
     icon: clovizIcon,
     stats: [
+      { value: "5.0★", label: t("App Store rating", "App Store puanı") },
       { value: "4", label: t("AI bot levels", "AI bot seviyesi") },
       { value: "2v2", label: t("team & online", "takım & online") },
-      { value: "125", label: t("progression levels", "ilerleme seviyesi") },
       { value: "7", label: t("languages", "dil") },
     ],
     points: [
@@ -34,7 +37,7 @@ const featured = [
     ],
     tech: ["React Native", "TypeScript", "Java", "Spring Boot", "WebSocket", "JUnit"],
     links: [
-      { href: "https://apps.apple.com/tr/app/cloviz/id6789584692", label: "App Store", icon: <FaApple /> },
+      { href: "https://apps.apple.com/app/cloviz/id6789584692", label: "App Store", icon: <FaApple /> },
       { href: "https://play.google.com/store/apps/details?id=com.bloomgamesofficial.cloviz", label: "Google Play", icon: <FaGooglePlay /> },
     ],
   },
@@ -92,6 +95,10 @@ const Games = () => {
     <section id="games" className={`games ${theme}`}>
       <Reveal>
         <h2 className="section-title">{language === "en" ? "Games" : "Oyunlar"}</h2>
+        <a className="studio-link" href="https://bloomgamesofficial.com/" target="_blank" rel="noreferrer">
+          <img src={bloomLogo} alt="Bloom Games" />
+          <span>bloomgamesofficial.com ↗</span>
+        </a>
         <p className="section-subtitle">
           {language === "en"
             ? "Co-founder of Bloom Games. I design and build mobile games end to end — mechanics, AI, multiplayer, progression and store release."
@@ -104,8 +111,12 @@ const Games = () => {
           <Reveal key={g.id} delay={i * 120}>
             <article className={`game-card glass ${i % 2 ? "reverse" : ""}`}>
               <div className={`game-media ${g.art ? "art" : ""}`}>
-                {g.image ? (
-                  <img src={g.image} alt={`${g.name} preview`} loading="lazy" />
+                {g.shots ? (
+                  <div className="phone-fan">
+                    {g.shots.map((src, k) => (
+                      <img key={k} src={src} alt={`${g.name} screenshot ${k + 1}`} loading="lazy" className={`phone phone-${k}`} />
+                    ))}
+                  </div>
                 ) : (
                   <div className="fusion-art" aria-hidden="true">
                     <span className="hero hero-a"><FaDragon /></span>

@@ -81,8 +81,8 @@ const Header = () => {
         <span className="hero-badge">
           <span className="pulse-dot" />
           {language === "en"
-            ? "Cloviz is live on App Store & Google Play"
-            : "Cloviz App Store ve Google Play'de yayında"}
+            ? "Cloviz is live · 5.0★ on the App Store"
+            : "Cloviz yayında · App Store'da 5.0★"}
         </span>
 
         <h1 className="hero-title">

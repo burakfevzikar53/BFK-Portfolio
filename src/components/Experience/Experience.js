@@ -4,6 +4,7 @@ import { useLanguage } from "../../context/LanguageContext";
 import { useTheme } from "../../context/ThemeContext";
 import { useInView } from "react-intersection-observer";
 import Reveal from "../Reveal/Reveal";
+import bloomLogo from "../../images/games/site-bloom-logo-sm.webp";
 
 const ExperienceItem = ({ date, title, role, description, bullets, logo, position }) => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.15 });
@@ -19,7 +20,7 @@ const ExperienceItem = ({ date, title, role, description, bullets, logo, positio
       <div className="timeline-content">
         <div className="timeline-head">
           <span className="timeline-logo" style={{ background: logo.bg }} aria-hidden="true">
-            {logo.text}
+            {logo.img ? <img src={logo.img} alt="" /> : logo.text}
           </span>
           <h3>{title}</h3>
         </div>
@@ -72,20 +73,20 @@ const Experience = () => {
       title: "Bloom Games",
       role: en ? "Co-Founder & Game Developer" : "Kurucu Ortak & Oyun Geliştirici",
       description: en
-        ? "Independent mobile game studio. We design and ship games end to end with Unity & C#."
-        : "Bağımsız mobil oyun stüdyosu. Oyunları Unity & C# ile uçtan uca tasarlayıp yayınlıyoruz.",
+        ? "Independent mobile game studio — bloomgamesofficial.com. We design and ship games end to end."
+        : "Bağımsız mobil oyun stüdyosu — bloomgamesofficial.com. Oyunları uçtan uca tasarlayıp yayınlıyoruz.",
       bullets: en
         ? [
-            "Cloviz — multiplayer memory & strategy card game, live on App Store & Google Play",
+            "Cloviz — multiplayer memory & strategy card game, live on both stores (5.0★ App Store)",
             "Fusion Dungeon — two-handed 3D roguelike with 25 bosses, completed",
             "Unity prototypes: tower-defense roguelite, factory sim, football trivia",
           ]
         : [
-            "Cloviz — çok oyunculu hafıza & strateji kart oyunu, App Store ve Google Play'de",
+            "Cloviz — çok oyunculu hafıza & strateji kart oyunu, iki mağazada yayında (App Store 5.0★)",
             "Fusion Dungeon — 25 boss'lu, iki elle oynanan 3D roguelike, tamamlandı",
             "Unity prototipleri: kule savunma roguelite, fabrika simülasyonu, futbol trivia",
           ],
-      logo: { text: "BG", bg: "linear-gradient(135deg, #a855f7, #22d3ee)" },
+      logo: { img: bloomLogo, bg: "#0c0d14" },
     },
     {
       date: en ? "June 2018 – Aug 2018" : "Haziran 2018 – Ağustos 2018",
