@@ -3,116 +3,116 @@ import "./Projects.css";
 import { useTheme } from "../../context/ThemeContext";
 import { useLanguage } from "../../context/LanguageContext";
 import Reveal from "../Reveal/Reveal";
-import { FaGithub, FaChartLine, FaGamepad } from "react-icons/fa";
+import { FaGithub, FaRobot, FaVial, FaNetworkWired, FaShieldAlt } from "react-icons/fa";
 import { BsChatDots } from "react-icons/bs";
-import { MdRecordVoiceOver } from "react-icons/md";
 import { SiNextdotjs } from "react-icons/si";
-import { GiCardAceSpades } from "react-icons/gi";
 
 const projects = [
   {
-    name: { en: "Enterprise AI Chatbot", tr: "Kurumsal AI Chatbot" },
-    icon: <BsChatDots />,
+    name: { en: "TOBi E2E Test Platform", tr: "TOBi E2E Test Platformu" },
+    icon: <FaVial />,
+    gradient: "linear-gradient(135deg, #10b981, #22d3ee)",
+    status: "enterprise",
+    metric: { en: "~4× faster regression runs", tr: "~4× daha hızlı regresyon" },
+    description: {
+      en: "An in-house tool the team uses to run TOBi chatbot regression tests automatically — Excel-driven scenarios executed in parallel with automatic result checks.",
+      tr: "Ekibin TOBi chatbot regresyon testlerini otomatik koşturduğu kurum içi araç — Excel'den gelen senaryolar paralel çalışır, sonuçlar otomatik doğrulanır.",
+    },
+    highlights: [
+      { en: "Bulk scenario import from Excel", tr: "Excel'den toplu senaryo aktarımı" },
+      { en: "Parallel execution: 2 scenarios in ~40 s vs. ~78 s each", tr: "Paralel çalışma: tek senaryo ~78 sn iken 2 senaryo ~40 sn" },
+      { en: "Verifies bot messages, cards and user interactions", tr: "Bot mesajlarını, kartları ve etkileşimleri doğrular" },
+      { en: "Automatic failure detection & reporting", tr: "Hatalı senaryoların otomatik tespiti ve raporlanması" },
+    ],
+    technologies: ["E2E Testing", "Parallel Processing", "Regression", "Reporting"],
+  },
+  {
+    name: { en: "TARS — AI Agents for the SDLC", tr: "TARS — SDLC için AI Ajanları" },
+    icon: <FaRobot />,
     gradient: "linear-gradient(135deg, #6d7cff, #a855f7)",
     status: "enterprise",
     ai: true,
+    metric: { en: "20+ agents & skills", tr: "20+ ajan & skill" },
     description: {
-      en: "End-to-end setup of an LLM-powered customer service chatbot serving millions of interactions: intent & dialog design, backend orchestration and web chat UI.",
-      tr: "Milyonlarca etkileşime hizmet veren, LLM destekli müşteri hizmetleri chatbot'unun uçtan uca kurulumu: intent & diyalog tasarımı, backend orkestrasyonu ve web chat arayüzü.",
+      en: "Pilot-team member of Vodafone's internal AI platform TARS, building agents and skills that speed up everyday developer work.",
+      tr: "Vodafone'un kurum içi AI platformu TARS'ın pilot ekibinde, geliştiricilerin günlük işini hızlandıran ajan ve skill'ler geliştirdim.",
     },
     highlights: [
-      { en: "NLU intent & dialog flow design from scratch", tr: "Sıfırdan NLU intent & diyalog akışı tasarımı" },
-      { en: "LLM integration for generative answers", tr: "Üretken yanıtlar için LLM entegrasyonu" },
-      { en: "CRM & backend service integrations", tr: "CRM ve backend servis entegrasyonları" },
-      { en: "Seamless live-agent handover", tr: "Canlı temsilciye kesintisiz devir" },
+      { en: "Repository Analyzer — codebase & architecture analysis", tr: "Repository Analyzer — kod deposu ve mimari analizi" },
+      { en: "Code to Documentation — docs generated from source", tr: "Code to Documentation — kaynak koddan dokümantasyon" },
+      { en: "Build Analyzer — diagnoses build failures, suggests fixes", tr: "Build Analyzer — build hatalarını analiz edip çözüm önerir" },
+      { en: "Test Scenario Generator — tests from requirements", tr: "Test Scenario Generator — gereksinimden test senaryosu" },
     ],
-    technologies: ["LLM", "NLU", "Java / Spring Boot", "React", "Redis"],
+    technologies: ["LLM", "AI Agents", "Prompt Engineering", "Automation"],
   },
   {
-    name: { en: "Voicebot & IVR Rebuild", tr: "Voicebot & IVR Yeniden Yazımı" },
-    icon: <MdRecordVoiceOver />,
-    gradient: "linear-gradient(135deg, #a855f7, #ec4899)",
+    name: { en: "Redis → Hazelcast & Multi-Site HA", tr: "Redis → Hazelcast & Çoklu Site HA" },
+    icon: <FaNetworkWired />,
+    gradient: "linear-gradient(135deg, #ef4444, #f59e0b)",
     status: "enterprise",
-    ai: true,
+    metric: { en: "3-site architecture", tr: "3 siteli mimari" },
     description: {
-      en: "Rebuilt a legacy IVR from the ground up as a modern AI voicebot platform: call-flow redesign, speech integration and 24/7 resilient architecture.",
-      tr: "Eski (legacy) IVR sisteminin modern bir AI voicebot platformu olarak sıfırdan yeniden yazımı: çağrı akışı tasarımı, konuşma entegrasyonu ve 7/24 dayanıklı mimari.",
+      en: "Moved the chatbot & Voice IVR cache layer from Redis to Hazelcast and helped take both systems to a multi-site, failover-ready architecture.",
+      tr: "Chatbot ve Voice IVR cache katmanını Redis'ten Hazelcast'e taşıdık; iki sistemi de çoklu site ve failover'a hazır mimariye geçirdik.",
     },
     highlights: [
-      { en: "Legacy call flows redesigned from scratch", tr: "Legacy çağrı akışlarının sıfırdan tasarımı" },
-      { en: "STT / TTS & NLU pipeline integration", tr: "STT / TTS ve NLU hattı entegrasyonu" },
-      { en: "Higher self-service & call deflection rates", tr: "Daha yüksek self-servis ve çağrı yönlendirme oranı" },
-      { en: "Zero-downtime migration of live traffic", tr: "Canlı trafiğin kesintisiz taşınması" },
+      { en: "Distributed cache migration with no service loss", tr: "Servis kaybı olmadan dağıtık cache geçişi" },
+      { en: "Voice IVR running across three sites", tr: "Voice IVR'ın üç site üzerinden çalışması" },
+      { en: "Failover scenarios designed and tested", tr: "Failover senaryolarının tasarlanıp test edilmesi" },
     ],
-    technologies: ["IVR", "STT / TTS", "NLU", "Java", "Telephony"],
+    technologies: ["Java", "Hazelcast", "Redis", "High Availability"],
   },
   {
-    name: { en: "Card Game (Mobile)", tr: "Kart Oyunu (Mobil)" },
-    icon: <GiCardAceSpades />,
-    gradient: "linear-gradient(135deg, #f59e0b, #ef4444)",
-    status: "review",
-    description: {
-      en: "A polished cross-platform card game built with React Native — custom game engine, fluid card animations and a full store release pipeline for iOS & Android.",
-      tr: "React Native ile geliştirilen, özenle işlenmiş çapraz platform kart oyunu — özel oyun motoru, akıcı kart animasyonları ve iOS & Android için eksiksiz mağaza yayın süreci.",
-    },
-    highlights: [
-      { en: "Custom card animations & game logic engine", tr: "Özel kart animasyonları ve oyun mantığı motoru" },
-      { en: "Single codebase for iOS & Android", tr: "iOS & Android için tek kod tabanı" },
-      { en: "Currently in App Store & Google Play review", tr: "Şu anda App Store & Google Play onay sürecinde" },
-    ],
-    technologies: ["React Native", "TypeScript", "iOS", "Android"],
-  },
-  {
-    name: { en: "Conversation Monitoring Suite", tr: "Konuşma İzleme Platformu" },
-    icon: <FaChartLine />,
-    gradient: "linear-gradient(135deg, #22d3ee, #6d7cff)",
-    status: "enterprise",
-    description: {
-      en: "Real-time monitoring and analytics for chatbot & voicebot traffic: live dashboards, alerting, conversation quality metrics and funnel analysis.",
-      tr: "Chatbot ve voicebot trafiği için gerçek zamanlı izleme ve analitik: canlı dashboard'lar, alarm mekanizmaları, konuşma kalitesi metrikleri ve dönüşüm (funnel) analizi.",
-    },
-    highlights: [
-      { en: "Live dashboards for conversation health", tr: "Konuşma sağlığı için canlı dashboard'lar" },
-      { en: "Anomaly detection & proactive alerting", tr: "Anomali tespiti ve proaktif alarmlar" },
-      { en: "Funnel & containment-rate analytics", tr: "Funnel ve çözüm oranı analitiği" },
-      { en: "Faster incident detection & resolution", tr: "Daha hızlı hata tespiti ve çözümü" },
-    ],
-    technologies: ["Grafana", "Kibana / ELK", "Prometheus", "Node.js"],
-  },
-  {
-    name: { en: "React → Next.js Migration", tr: "React → Next.js Dönüşümü" },
+    name: { en: "React → Next.js Migration & Simulator", tr: "React → Next.js Geçişi & Simülatör" },
     icon: <SiNextdotjs />,
     gradient: "linear-gradient(135deg, #334155, #0f172a)",
     status: "enterprise",
+    metric: { en: "Led end to end", tr: "Uçtan uca liderlik" },
     description: {
-      en: "Incremental migration of a large production React (CRA) codebase to Next.js: SSR, route-based code splitting and a major Core Web Vitals boost.",
-      tr: "Büyük bir production React (CRA) kod tabanının Next.js'e aşamalı dönüşümü: SSR, route bazlı code splitting ve Core Web Vitals'ta ciddi iyileşme.",
+      en: "Led the migration of the TOBi chatbot frontend from React to Next.js, and built a chatbot & voice IVR simulator that supports both stacks.",
+      tr: "TOBi chatbot ön yüzünün React'ten Next.js'e geçişini yönettim; iki yapıyı da destekleyen chatbot & voice IVR simülatörü geliştirdim.",
     },
     highlights: [
-      { en: "SSR & ISR architecture design", tr: "SSR & ISR mimari tasarımı" },
-      { en: "Incremental, zero-downtime migration strategy", tr: "Aşamalı, kesintisiz geçiş stratejisi" },
-      { en: "Significant Lighthouse / Core Web Vitals gains", tr: "Lighthouse / Core Web Vitals'ta belirgin kazanım" },
-      { en: "Improved SEO visibility & load times", tr: "SEO görünürlüğü ve yükleme sürelerinde iyileşme" },
+      { en: "Modern, maintainable architecture", tr: "Modern ve sürdürülebilir mimari" },
+      { en: "WebSocket-based simulator for dev & debugging", tr: "Geliştirme ve hata analizi için WebSocket tabanlı simülatör" },
+      { en: "Production cut-over and post-release checks", tr: "Production geçişi ve sonrası teknik kontroller" },
     ],
-    technologies: ["Next.js", "React", "TypeScript", "SSR / ISR"],
+    technologies: ["Next.js", "React", "Node.js", "WebSocket"],
   },
   {
-    name: { en: "AI Quiz Game", tr: "AI Bilgi Yarışması" },
-    icon: <FaGamepad />,
-    gradient: "linear-gradient(135deg, #10b981, #22d3ee)",
-    status: "opensource",
+    name: { en: "TOBi Chatbot & Voicebot", tr: "TOBi Chatbot & Voicebot" },
+    icon: <BsChatDots />,
+    gradient: "linear-gradient(135deg, #a855f7, #ec4899)",
+    status: "enterprise",
     ai: true,
-    github: "https://github.com/burakfevzikar53/trivia-game",
+    metric: { en: "25M+ customers", tr: "25M+ müşteri" },
     description: {
-      en: "AI-based mobile quiz game with LLM-generated questions and adaptive difficulty — React Native frontend backed by a Spring Boot API.",
-      tr: "LLM tarafından üretilen sorular ve uyarlanabilir zorluk seviyesine sahip AI tabanlı mobil bilgi yarışması — Spring Boot API destekli React Native uygulaması.",
+      en: "Frontend & backend of Vodafone's award-winning digital assistant: customer-service journeys, fault-ticket query & reopen, gamification and a voice channel with STT/TTS.",
+      tr: "Vodafone'un ödüllü dijital asistanının ön ve arka yüzü: müşteri hizmetleri akışları, arıza kaydı sorgulama ve yeniden açma, oyunlaştırma ve STT/TTS ile ses kanalı.",
     },
     highlights: [
-      { en: "LLM-generated question pipeline", tr: "LLM ile soru üretim hattı" },
-      { en: "Adaptive difficulty & scoring system", tr: "Uyarlanabilir zorluk ve puanlama sistemi" },
-      { en: "Multi-category game modes", tr: "Çok kategorili oyun modları" },
+      { en: "Fault-ticket reopen flow with interaction tracking", tr: "Etkileşim takibiyle arıza kaydı yeniden açma akışı" },
+      { en: "Voice assistant channel: STT, TTS, speech recognition", tr: "Sesli asistan kanalı: STT, TTS, konuşma tanıma" },
+      { en: "Proactive & predictive customer journeys", tr: "Proaktif ve tahmine dayalı müşteri akışları" },
     ],
-    technologies: ["React Native", "Spring Boot", "LLM API"],
+    technologies: ["Java", "Spring Boot", "Kafka", "React", "SQL"],
+  },
+  {
+    name: { en: "Security & Modernization", tr: "Güvenlik & Modernizasyon" },
+    icon: <FaShieldAlt />,
+    gradient: "linear-gradient(135deg, #0ea5e9, #6366f1)",
+    status: "enterprise",
+    metric: { en: "Java 21 · Node.js", tr: "Java 21 · Node.js" },
+    description: {
+      en: "Keeping production systems secure and current: Node.js upgrades, dependency audits, Java 21 migration analysis and CI/CD improvements.",
+      tr: "Production sistemlerini güvenli ve güncel tutmak: Node.js güncellemeleri, bağımlılık analizi, Java 21 geçiş hazırlığı ve CI/CD iyileştirmeleri.",
+    },
+    highlights: [
+      { en: "Node.js upgrades for security requirements", tr: "Güvenlik gereksinimleri için Node.js güncellemeleri" },
+      { en: "Java 21 migration analysis & preparation", tr: "Java 21 geçişi için analiz ve hazırlık" },
+      { en: "Jenkins CI/CD and code-review culture", tr: "Jenkins CI/CD ve code review kültürü" },
+    ],
+    technologies: ["Java", "Node.js", "Jenkins", "CI/CD"],
   },
 ];
 
@@ -138,12 +138,12 @@ const Projects = () => {
     <section id="projects" className={`projects ${theme}`}>
       <Reveal>
         <h2 className="section-title">
-          {language === "en" ? "My Projects" : "Projelerim"}
+          {language === "en" ? "Engineering at Vodafone" : "Vodafone'da Mühendislik"}
         </h2>
         <p className="section-subtitle">
           {language === "en"
-            ? "Enterprise AI platforms, large-scale migrations and mobile games — flip the cards for the full story."
-            : "Kurumsal AI platformları, büyük ölçekli dönüşümler ve mobil oyunlar — tüm detaylar için kartları çevirin."}
+            ? "Selected work on systems used by 25M+ customers — testing, AI tooling, distributed systems and migrations. Flip a card for details."
+            : "25M+ müşterinin kullandığı sistemlerde seçili işler — test, AI araçları, dağıtık sistemler ve dönüşümler. Detay için kartı çevirin."}
         </p>
       </Reveal>
       <div className="projects-grid">
@@ -167,6 +167,7 @@ const Projects = () => {
                 <span className="project-cover-icon">{project.icon}</span>
               </div>
               <h3>{project.name[language]}</h3>
+              {project.metric && <span className="project-metric">{project.metric[language]}</span>}
               <p>{project.description[language]}</p>
               <div className="front-buttons">
                 {project.github && (

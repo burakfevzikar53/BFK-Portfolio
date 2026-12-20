@@ -5,7 +5,7 @@ import img from "../../images/15.jpeg";
 import { useLanguage } from "../../context/LanguageContext";
 import translations from "../../translations";
 import { useTheme } from "../../context/ThemeContext";
-import CV from "../../assets/Burak Fevzi Kar -CV- 2027.pdf";
+import CV from "../../assets/Burak-Fevzi-Kar-CV.pdf";
 
 const Header = () => {
   const { language } = useLanguage();
@@ -22,24 +22,22 @@ const Header = () => {
   const titles = useMemo(
     () => ({
       en: [
-        "AI Engineer",
-        "Agentic AI Developer",
+        "Software Engineer",
+        "Unity Game Developer",
         "Full Stack Developer",
-        "Conversational AI Developer",
-        "Game Developer",
+        "AI Agent Builder",
       ],
       tr: [
-        "AI Mühendisi",
-        "Agentic AI Geliştirici",
+        "Yazılım Mühendisi",
+        "Unity Oyun Geliştirici",
         "Full Stack Geliştirici",
-        "Konuşma Tabanlı AI Geliştirici",
-        "Oyun Geliştirici",
+        "AI Ajan Geliştirici",
       ],
     }),
     []
   );
 
-  const heroChips = ["AI Agents", "LLMs", "MCP", "RAG", "Chatbots"];
+  const heroChips = ["Java", "Unity / C#", "React / Next.js", "Multiplayer", "AI Agents"];
 
   const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
@@ -83,8 +81,8 @@ const Header = () => {
         <span className="hero-badge">
           <span className="pulse-dot" />
           {language === "en"
-            ? "Building with AI & Agents"
-            : "AI & Ajanlarla Üretiyor"}
+            ? "Cloviz is live on App Store & Google Play"
+            : "Cloviz App Store ve Google Play'de yayında"}
         </span>
 
         <h1 className="hero-title">
@@ -107,7 +105,7 @@ const Header = () => {
         <div className="hero-actions">
           <a
             href={CV}
-            download="BurakFevziKar-CV-2025"
+            download="Burak-Fevzi-Kar-CV.pdf"
             className={`cv-button ${isDownloading ? "downloading" : ""}`}
             onClick={handleDownloadClick}
           >
@@ -124,10 +122,10 @@ const Header = () => {
           <button
             className="contact-cta"
             onClick={() =>
-              document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
+              document.getElementById("games")?.scrollIntoView({ behavior: "smooth" })
             }
           >
-            {language === "en" ? "Get in Touch" : "İletişime Geç"}
+            {language === "en" ? "🎮 See My Games" : "🎮 Oyunlarımı Gör"}
           </button>
         </div>
 

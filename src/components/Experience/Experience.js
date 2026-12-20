@@ -5,10 +5,10 @@ import { useTheme } from "../../context/ThemeContext";
 import { useInView } from "react-intersection-observer";
 import Reveal from "../Reveal/Reveal";
 import vfImage from "../../images/vf.jpeg";
-import triviaImage from "../../images/trivia.jpeg";
+import bloomImage from "../../images/games/cloviz-preview.png";
 import kocImage from "../../images/koc.jpeg";
 
-const ExperienceItem = ({ date, title, role, description, image, position }) => {
+const ExperienceItem = ({ date, title, role, description, bullets, image, position }) => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.15 });
 
   return (
@@ -24,6 +24,13 @@ const ExperienceItem = ({ date, title, role, description, image, position }) => 
         <h3>{title}</h3>
         <h4>{role}</h4>
         <p>{description}</p>
+        {bullets && (
+          <ul className="timeline-bullets">
+            {bullets.map((b, i) => (
+              <li key={i}>{b}</li>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   );
@@ -33,32 +40,59 @@ const Experience = () => {
   const { language } = useLanguage();
   const { theme } = useTheme();
 
+  const en = language === "en";
   const experienceData = [
     {
-      date: language === "en" ? "Oct 2019 – Present" : "Ekim 2019 – Günümüz",
+      date: en ? "Oct 2019 – Present" : "Ekim 2019 – Günümüz",
       title: "Vodafone",
-      role: language === "en" ? "Software Developer / Scrum Master" : "Yazılım Geliştirici / Scrum Master",
-      description: language === "en"
-        ? "Responsible for FE and BE development and continuous improvement of the LLM-powered Vodafone Chatbot & Voicebot, integrating generative AI into customer-facing conversational experiences."
-        : "LLM destekli Vodafone Chatbot & Voicebot'un ön uç ve arka uç geliştirme ve sürekli iyileştirilmesinden sorumlu; üretken yapay zekayı müşteriye dönük konuşma deneyimlerine entegre ediyor.",
+      role: en ? "Full Stack Software Developer / Scrum Master · TOBi" : "Full Stack Yazılım Geliştirici / Scrum Master · TOBi",
+      description: en
+        ? "Building TOBi — Vodafone's award-winning chatbot & Voice IVR serving 25M+ customers — across frontend and backend."
+        : "25M+ müşteriye hizmet veren, ödüllü Vodafone chatbot'u ve Voice IVR sistemi TOBi'yi ön ve arka yüzde geliştiriyorum.",
+      bullets: en
+        ? [
+            "Built the team's automated E2E test tool (~4× faster regression runs)",
+            "Led the React → Next.js migration; built a chatbot & IVR simulator",
+            "Redis → Hazelcast migration and 3-site high availability",
+            "TARS AI pilot team: 20+ AI agents & skills for developers",
+            "Scrum Master rated 9.8/10 by the team; regular code reviews",
+          ]
+        : [
+            "Ekibin otomatik E2E test aracını geliştirdim (~4× hızlı regresyon)",
+            "React → Next.js geçişini yönettim; chatbot & IVR simülatörü yazdım",
+            "Redis → Hazelcast geçişi ve 3 siteli yüksek erişilebilirlik",
+            "TARS AI pilot ekibi: geliştiriciler için 20+ AI ajan & skill",
+            "Ekipten 9.8/10 alan Scrum Master; düzenli code review",
+          ],
       image: vfImage,
     },
     {
-      date: language === "en" ? "Sept 2024 – Present" : "Eylül 2024 – Günümüz",
-      title: "Quiz Game",
-      role: language === "en" ? "Game Developer / Founder" : "Oyun Geliştirici / Kurucu",
-      description: language === "en"
-        ? "Created an AI-based mobile quiz game using React Native and Spring Boot, with LLM-generated questions and adaptive difficulty."
-        : "React Native ve Spring Boot kullanarak, LLM tarafından üretilen sorular ve uyarlanabilir zorluk seviyesine sahip AI tabanlı bir mobil quiz oyunu geliştirdi.",
-      image: triviaImage,
+      date: en ? "Sept 2024 – Present" : "Eylül 2024 – Günümüz",
+      title: "Bloom Games",
+      role: en ? "Co-Founder & Game Developer" : "Kurucu Ortak & Oyun Geliştirici",
+      description: en
+        ? "Independent mobile game studio. We design and ship games end to end with Unity & C#."
+        : "Bağımsız mobil oyun stüdyosu. Oyunları Unity & C# ile uçtan uca tasarlayıp yayınlıyoruz.",
+      bullets: en
+        ? [
+            "Cloviz — multiplayer memory & strategy card game, live on App Store & Google Play",
+            "Fusion Dungeon — two-handed 3D roguelike with 25 bosses, completed",
+            "Unity prototypes: tower-defense roguelite, factory sim, football trivia",
+          ]
+        : [
+            "Cloviz — çok oyunculu hafıza & strateji kart oyunu, App Store ve Google Play'de",
+            "Fusion Dungeon — 25 boss'lu, iki elle oynanan 3D roguelike, tamamlandı",
+            "Unity prototipleri: kule savunma roguelite, fabrika simülasyonu, futbol trivia",
+          ],
+      image: bloomImage,
     },
     {
-      date: language === "en" ? "June 2018 – Aug 2018" : "Haziran 2018 – Ağustos 2018",
+      date: en ? "June 2018 – Aug 2018" : "Haziran 2018 – Ağustos 2018",
       title: "Koç Sistem",
-      role: language === "en" ? "Software Developer Intern" : "Yazılım Geliştirici Stajyeri",
-      description: language === "en"
-        ? "Designed an internal automation website's frontend using Javascript, Bootstrap, CSS, and HTML."
-        : "Javascript, Bootstrap, CSS ve HTML kullanarak bir iç otomasyon web sitesinin ön yüzünü tasarladı.",
+      role: en ? "Software Developer Intern" : "Yazılım Geliştirici Stajyeri",
+      description: en
+        ? "Built an internal automation website's frontend and contributed to Vodafone's IVR project in Java."
+        : "Kurum içi otomasyon sitesinin ön yüzünü geliştirdim, Vodafone IVR projesine Java ile katkı verdim.",
       image: kocImage,
     },
   ];
@@ -71,8 +105,8 @@ const Experience = () => {
         </h2>
         <p className="section-subtitle">
           {language === "en"
-            ? "A journey from enterprise conversational AI to founding my own AI-powered products."
-            : "Kurumsal konuşma tabanlı yapay zekadan kendi AI destekli ürünlerimi kurmaya uzanan bir yolculuk."}
+            ? "From large-scale enterprise systems to shipping my own games."
+            : "Büyük ölçekli kurumsal sistemlerden kendi oyunlarımı yayınlamaya."}
         </p>
       </Reveal>
       <div className="timeline">
@@ -83,6 +117,7 @@ const Experience = () => {
             title={item.title}
             role={item.role}
             description={item.description}
+            bullets={item.bullets}
             image={item.image}
             position={index % 2 === 0 ? "left" : "right"}
           />

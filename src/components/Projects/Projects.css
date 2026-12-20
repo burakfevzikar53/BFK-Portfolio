@@ -303,3 +303,15 @@
     grid-template-columns: 1fr;
   }
 }
+
+.project-metric {
+  display: inline-block;
+  align-self: flex-start;
+  margin: -4px 0 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: rgba(124, 108, 255, 0.12);
+}

@@ -6,7 +6,7 @@ import { useTheme } from "../../context/ThemeContext";
 import { useInView } from "react-intersection-observer";
 import Reveal from "../Reveal/Reveal";
 
-const Counter = ({ endValue, duration, start }) => {
+const Counter = ({ endValue, duration, start, suffix = "+" }) => {
   const [value, setValue] = useState(0);
 
   useEffect(() => {
@@ -27,7 +27,7 @@ const Counter = ({ endValue, duration, start }) => {
     return () => clearInterval(interval);
   }, [endValue, duration, start]);
 
-  return <span>{value}+</span>;
+  return <span>{value}{suffix}</span>;
 };
 
 const About = () => {
@@ -37,30 +37,23 @@ const About = () => {
     triggerOnce: true,
     threshold: 0.3,
   });
-  const { ref: skillsRef, inView: skillsInView } = useInView({
-    triggerOnce: true,
-    threshold: 0.3,
-  });
 
   const aboutMeText = {
-    en: "Software Developer with 6+ years of experience across Backend, Frontend and Conversational AI (chatbot, voicebot, IVR) systems. Currently focused on AI engineering: integrating large language models, building agentic AI workflows with tool use and MCP, and shipping intelligent products end-to-end. A proven leader and collaborative team player as a Scrum Master in agile environments, with a growing passion for game development.",
-    tr: "Backend, Frontend ve Konuşma Tabanlı AI (chatbot, voicebot, IVR) sistemlerinde 6+ yıllık deneyime sahip Yazılım Geliştirici. Şu anda odak noktası yapay zeka mühendisliği: büyük dil modellerini entegre etmek, araç kullanımı ve MCP ile agentic AI iş akışları kurmak ve akıllı ürünleri uçtan uca hayata geçirmek. Scrum Master olarak çevik ortamlarda liderlik ve ekip çalışması konusunda yetkin; oyun geliştirmeye de tutkuyla ilgileniyor.",
+    en: "Software engineer with 7+ years of building and testing large-scale systems at Vodafone — the TOBi chatbot & Voice IVR used by 25M+ customers. I care about clean OOP, design patterns and code that is easy to change as a product evolves. Outside work I co-founded Bloom Games: we ship mobile games end to end with Unity & C#, from mechanics and AI opponents to real-time multiplayer and store release.",
+    tr: "Vodafone'da 25M+ müşterinin kullandığı TOBi chatbot ve Voice IVR sistemlerini 7+ yıldır geliştiren ve test eden bir yazılım mühendisiyim. Temiz OOP, tasarım desenleri ve ürünle birlikte kolayca değişebilen kod önemsediğim şeyler. İş dışında Bloom Games'i kurdum: mekanikten AI rakiplere, gerçek zamanlı çok oyunculudan mağaza yayınına kadar mobil oyunları Unity & C# ile uçtan uca geliştiriyoruz.",
   };
 
-  const skills = [
-    { label: language === "en" ? "AI & LLM Engineering" : "AI & LLM Mühendisliği", level: 85 },
-    { label: language === "en" ? "Agentic AI" : "Agentic AI", level: 80 },
-    { label: language === "en" ? "Backend Development" : "Backend Geliştirme", level: 85 },
-    { label: language === "en" ? "Frontend Development" : "Frontend Geliştirme", level: 85 },
-    { label: language === "en" ? "Conversational AI / IVR" : "Konuşma Tabanlı AI / IVR", level: 90 },
-    { label: language === "en" ? "Game Development" : "Oyun Geliştirme", level: 70 },
+  const highlights = [
+    { icon: "🎮", title: { en: "Game developer", tr: "Oyun geliştirici" }, text: { en: "Unity & C#, game AI, multiplayer, progression design", tr: "Unity & C#, oyun AI'ı, çok oyunculu, ilerleme tasarımı" } },
+    { icon: "🧱", title: { en: "Solid engineer", tr: "Sağlam mühendis" }, text: { en: "Java, Spring Boot, OOP, design patterns, testing", tr: "Java, Spring Boot, OOP, tasarım desenleri, test" } },
+    { icon: "🤝", title: { en: "Team player", tr: "Takım oyuncusu" }, text: { en: "Scrum Master rated 9.8/10, code reviews, mentoring", tr: "9.8/10 puanlı Scrum Master, code review, mentorluk" } },
   ];
 
   const stats = [
-    { label: language === "en" ? "Years of Experience" : "Deneyim Yılı", value: 6 },
-    { label: language === "en" ? "Completed Projects" : "Tamamlanan Proje", value: 50 },
-    { label: language === "en" ? "AI Products Shipped" : "Yayınlanan AI Ürünü", value: 3 },
-    { label: language === "en" ? "Skills Mastered" : "Uzmanlık Alanı", value: 10 },
+    { label: language === "en" ? "Years of Experience" : "Yıl Deneyim", value: 7 },
+    { label: language === "en" ? "Customers Served" : "Hizmet Verilen Müşteri", value: 25, suffix: "M+" },
+    { label: language === "en" ? "Games Built" : "Geliştirilen Oyun", value: 2, suffix: "" },
+    { label: language === "en" ? "AI Agents & Skills" : "AI Ajan & Skill", value: 20 },
   ];
 
   return (
@@ -78,7 +71,7 @@ const About = () => {
           <Reveal key={index} delay={index * 120} direction="scale">
             <div className="stat-item glass">
               <h3>
-                <Counter endValue={stat.value} duration={1500} start={statsInView} />
+                <Counter endValue={stat.value} duration={1500} start={statsInView} suffix={stat.suffix} />
               </h3>
               <p>{stat.label}</p>
             </div>
@@ -86,23 +79,15 @@ const About = () => {
         ))}
       </div>
 
-      <div className="skills glass" ref={skillsRef}>
-        {skills.map((skill, index) => (
-          <div key={index} className="skill-bar">
-            <div className="skill-bar-head">
-              <span>{skill.label}</span>
-              <span className="skill-level">{skill.level}%</span>
+      <div className="about-highlights">
+        {highlights.map((h, index) => (
+          <Reveal key={index} delay={index * 120}>
+            <div className="about-highlight glass">
+              <span className="about-highlight-icon">{h.icon}</span>
+              <h3>{h.title[language]}</h3>
+              <p>{h.text[language]}</p>
             </div>
-            <div className="bar">
-              <div
-                className="progress"
-                style={{
-                  width: skillsInView ? `${skill.level}%` : "0%",
-                  transitionDelay: `${index * 120}ms`,
-                }}
-              ></div>
-            </div>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>

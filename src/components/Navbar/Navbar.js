@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "./Navbar.css";
-import { FaHome, FaUser, FaBrain, FaBriefcase, FaTrophy, FaEnvelope } from "react-icons/fa";
+import { FaHome, FaUser, FaBrain, FaBriefcase, FaTrophy, FaEnvelope, FaGamepad } from "react-icons/fa";
 import { BsFillProjectorFill } from "react-icons/bs";
 import { useLanguage } from "../../context/LanguageContext";
 
@@ -11,6 +11,7 @@ const Navbar = ({ onAchievementsClick }) => {
   const navItems = [
     { id: "header", icon: <FaHome />, label: { en: "Home", tr: "Ana Sayfa" } },
     { id: "about", icon: <FaUser />, label: { en: "About", tr: "Hakkımda" } },
+    { id: "games", icon: <FaGamepad />, label: { en: "Games", tr: "Oyunlar" } },
     { id: "skills", icon: <FaBrain />, label: { en: "Skills", tr: "Yetenekler" } },
     { id: "experience", icon: <FaBriefcase />, label: { en: "Experience", tr: "Deneyim" } },
     { id: "projects", icon: <BsFillProjectorFill />, label: { en: "Projects", tr: "Projeler" } },
@@ -28,7 +29,7 @@ const Navbar = ({ onAchievementsClick }) => {
   };
 
   useEffect(() => {
-    const sections = ["header", "about", "skills", "experience", "projects", "achievements", "contact"];
+    const sections = ["header", "about", "games", "skills", "experience", "projects", "achievements", "contact"];
 
     const handleScroll = () => {
       const scrollPosition = window.scrollY;

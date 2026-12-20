@@ -129,3 +129,22 @@
     padding: 26px 20px;
   }
 }
+
+.about-highlights {
+  max-width: 1000px;
+  margin: 40px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.about-highlight {
+  padding: 24px;
+  height: 100%;
+  text-align: left;
+}
+.about-highlight-icon { font-size: 1.8rem; }
+.about-highlight h3 { margin: 10px 0 6px; font-size: 1.1rem; color: var(--text); }
+.about-highlight p { margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.55; }
+@media (max-width: 768px) {
+  .about-highlights { grid-template-columns: 1fr; }
+}

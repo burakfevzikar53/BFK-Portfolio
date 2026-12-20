@@ -25,6 +25,11 @@ const Achievements = () => {
       image: cb,
     },
     {
+      en: "Received 'The Best Self-Service Technology Award' of Contact Center World with the team (06/2023)",
+      tr: "Contact Center World tarafından ekipçe 'En İyi Self-Servis Teknolojisi Ödülü'nü aldı (06/2023)",
+      icon: <FaTrophy className="achievement-icon" />,
+    },
+    {
       en: "Ranked 1st in faculty of Computer Engineering at the university (2019)",
       tr: "Üniversitede Bilgisayar Mühendisliği fakültesinde 1. sırada yer aldı (2019)",
       icon: <FaAward className="achievement-icon" />,
@@ -48,7 +53,7 @@ const Achievements = () => {
             <div className="achievement-card glass">
               <div className="achievement-icon-wrap">{item.icon}</div>
               <p>{item[language]}</p>
-              <img src={item.image} alt={item[language]} className="achievement-image" />
+              {item.image && <img src={item.image} alt={item[language]} className="achievement-image" />}
             </div>
           </Reveal>
         ))}
