@@ -1,21 +1,20 @@
 {
   "files": {
-    "main.css": "/static/css/main.b7b74044.css",
-    "main.js": "/static/js/main.2754d66c.js",
-    "static/media/first.webp": "/static/media/first.1fc53b8fd32218dddfd6.webp",
-    "static/media/Burak Fevzi Kar -CV- 2027.pdf": "/static/media/Burak Fevzi Kar -CV- 2027.130f4bc671304ad0d5c3.pdf",
-    "static/media/cb.webp": "/static/media/cb.5b1e781aa6b1017521a6.webp",
-    "static/media/sm98.webp": "/static/media/sm98.b1e6fa5167b57d81f55e.webp",
-    "static/media/koc.jpeg": "/static/media/koc.4857796d6a9716f9e185.jpeg",
-    "static/media/trivia.jpeg": "/static/media/trivia.de45e63c0e5619cae9dc.jpeg",
+    "main.css": "/static/css/main.b8c7fbd6.css",
+    "main.js": "/static/js/main.0186a2ee.js",
     "static/media/15.jpeg": "/static/media/15.6143fa8f6b0afcb69807.jpeg",
-    "static/media/vf.jpeg": "/static/media/vf.8ded130b01940957507d.jpeg",
+    "static/media/Burak-Fevzi-Kar-CV.pdf": "/static/media/Burak-Fevzi-Kar-CV.bfaa4fe567499e0fb2bd.pdf",
+    "static/media/cloviz-shot-3.webp": "/static/media/cloviz-shot-3.b9884d0620e1d41467dd.webp",
+    "static/media/cloviz-shot-1.webp": "/static/media/cloviz-shot-1.3132c240e958916f708e.webp",
+    "static/media/cloviz-shot-2.webp": "/static/media/cloviz-shot-2.1764f4b3fa3f66f538ef.webp",
+    "static/media/site-bloom-logo-sm.webp": "/static/media/site-bloom-logo-sm.3fe7363b38ec8ca33e4c.webp",
+    "static/media/cloviz-icon-store.webp": "/static/media/cloviz-icon-store.3f0122e5286a62c266a8.webp",
     "index.html": "/index.html",
-    "main.b7b74044.css.map": "/static/css/main.b7b74044.css.map",
-    "main.2754d66c.js.map": "/static/js/main.2754d66c.js.map"
+    "main.b8c7fbd6.css.map": "/static/css/main.b8c7fbd6.css.map",
+    "main.0186a2ee.js.map": "/static/js/main.0186a2ee.js.map"
   },
   "entrypoints": [
-    "static/css/main.b7b74044.css",
-    "static/js/main.2754d66c.js"
+    "static/css/main.b8c7fbd6.css",
+    "static/js/main.0186a2ee.js"
   ]
 }
