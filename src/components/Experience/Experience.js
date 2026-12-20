@@ -4,11 +4,8 @@ import { useLanguage } from "../../context/LanguageContext";
 import { useTheme } from "../../context/ThemeContext";
 import { useInView } from "react-intersection-observer";
 import Reveal from "../Reveal/Reveal";
-import vfImage from "../../images/vf.jpeg";
-import bloomImage from "../../images/games/cloviz-preview.png";
-import kocImage from "../../images/koc.jpeg";
 
-const ExperienceItem = ({ date, title, role, description, bullets, image, position }) => {
+const ExperienceItem = ({ date, title, role, description, bullets, logo, position }) => {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.15 });
 
   return (
@@ -20,8 +17,12 @@ const ExperienceItem = ({ date, title, role, description, bullets, image, positi
     >
       <div className="timeline-date">{date}</div>
       <div className="timeline-content">
-        <img src={image} alt={title} className="timeline-image" />
-        <h3>{title}</h3>
+        <div className="timeline-head">
+          <span className="timeline-logo" style={{ background: logo.bg }} aria-hidden="true">
+            {logo.text}
+          </span>
+          <h3>{title}</h3>
+        </div>
         <h4>{role}</h4>
         <p>{description}</p>
         {bullets && (
@@ -64,7 +65,7 @@ const Experience = () => {
             "TARS AI pilot ekibi: geliştiriciler için 20+ AI ajan & skill",
             "Ekipten 9.8/10 alan Scrum Master; düzenli code review",
           ],
-      image: vfImage,
+      logo: { text: "VF", bg: "linear-gradient(135deg, #e60000, #8a0000)" },
     },
     {
       date: en ? "Sept 2024 – Present" : "Eylül 2024 – Günümüz",
@@ -84,7 +85,7 @@ const Experience = () => {
             "Fusion Dungeon — 25 boss'lu, iki elle oynanan 3D roguelike, tamamlandı",
             "Unity prototipleri: kule savunma roguelite, fabrika simülasyonu, futbol trivia",
           ],
-      image: bloomImage,
+      logo: { text: "BG", bg: "linear-gradient(135deg, #a855f7, #22d3ee)" },
     },
     {
       date: en ? "June 2018 – Aug 2018" : "Haziran 2018 – Ağustos 2018",
@@ -93,7 +94,7 @@ const Experience = () => {
       description: en
         ? "Built an internal automation website's frontend and contributed to Vodafone's IVR project in Java."
         : "Kurum içi otomasyon sitesinin ön yüzünü geliştirdim, Vodafone IVR projesine Java ile katkı verdim.",
-      image: kocImage,
+      logo: { text: "KS", bg: "linear-gradient(135deg, #334155, #0f172a)" },
     },
   ];
 
@@ -118,7 +119,7 @@ const Experience = () => {
             role={item.role}
             description={item.description}
             bullets={item.bullets}
-            image={item.image}
+            logo={item.logo}
             position={index % 2 === 0 ? "left" : "right"}
           />
         ))}

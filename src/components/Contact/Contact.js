@@ -60,8 +60,8 @@ const Contact = () => {
         <h2 className="section-title">{translations[language].contact}</h2>
         <p className="section-subtitle">
           {language === "en"
-            ? "Have an AI project in mind or just want to say hi? My inbox is always open."
-            : "Aklınızda bir AI projesi mi var, ya da sadece merhaba mı demek istiyorsunuz? Mesaj kutum her zaman açık."}
+            ? "Hiring, building a game, or just want to say hi? My inbox is always open."
+            : "Ekibinize birini mi arıyorsunuz, bir oyun mu geliştiriyorsunuz ya da sadece merhaba mı demek istiyorsunuz? Mesaj kutum her zaman açık."}
         </p>
       </Reveal>
       <div className="contact-container">
