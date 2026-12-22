@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { directory, findEntries } from "./directory";
 import { newRound, advance } from "./defender";
 import { matchTopic } from "./answers";

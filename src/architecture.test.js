@@ -1,3 +1,4 @@
+import { expect, test } from "vitest";
 import { systems, contributions, buildSimulation, initialOptions } from "./architectureData";
 import { roles, readRole, roleLink, roleSkills, roleJobs, featured } from "./roles";
 import { games, projects, categories } from "./portfolio";
