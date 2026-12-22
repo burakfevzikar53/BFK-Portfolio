@@ -1,0 +1,279 @@
+.sky,
+.worlds {
+  display: none;
+}
+@media (min-width: 760px) {
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .sky,
+  .worlds {
+    display: block;
+  }
+  .hero:before,
+  .hero:after,
+  .sky {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -2;
+  }
+  .hero:before {
+    content: "";
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 68px 68px;
+    background-position: center;
+    opacity: 0.23;
+    mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+  }
+  .hero:after {
+    content: "";
+    z-index: -1;
+    background:
+      linear-gradient(transparent 80%, var(--bg)),
+      linear-gradient(90deg, transparent 49.94%, var(--line) 50%, transparent 50.06%);
+    mask-image: linear-gradient(transparent 7%, #000 24%, #000 82%, transparent 97%);
+  }
+  .sky {
+    mask-image: linear-gradient(transparent 5%, #000 26%, #000 82%, transparent 100%);
+  }
+  .worlds,
+  .grid-world,
+  .game-world {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .worlds {
+    inset: calc(-1 * var(--gap)) auto;
+    left: 50%;
+    width: min(100vw, 1440px);
+    transform: translateX(-50%);
+    overflow: hidden;
+    z-index: -1;
+  }
+  .grid-world,
+  .game-world {
+    width: 55%;
+    opacity: 0;
+    transition:
+      opacity 0.5s ease,
+      transform 0.8s ease;
+    transform: scale(0.92);
+  }
+  .grid-world {
+    color: var(--focus, var(--blue));
+    background: radial-gradient(ellipse at 40% 50%, #006aff26, transparent 68%);
+    mask-image: linear-gradient(to right, black 40%, transparent);
+  }
+  .grid-world svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+  .grid-world path {
+    stroke: currentColor;
+    vector-effect: non-scaling-stroke;
+    stroke-width: 1;
+    opacity: 0.44;
+    fill: none;
+  }
+  .grid-world .signal {
+    stroke-width: 2;
+    stroke-dasharray: 16 255;
+    opacity: 1;
+    animation: data-flow 4s linear infinite;
+  }
+  .grid-world code {
+    position: absolute;
+    top: 8%;
+    left: 59%;
+    font: clamp(10px, 0.92vw, 13px) monospace;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .grid-world code:last-child {
+    top: 85%;
+    left: 49%;
+  }
+  @keyframes data-flow {
+    to {
+      stroke-dashoffset: -542;
+    }
+  }
+  .game-world {
+    left: auto;
+    right: 0;
+    perspective: 600px;
+    color: var(--purple);
+    background: radial-gradient(ellipse at 60% 50%, #9641ff26, transparent 68%);
+  }
+  .disciplines:has(.build:hover, .build :focus-visible) .grid-world,
+  .disciplines:has(.play:hover, .play :focus-visible) .game-world {
+    opacity: 0.59;
+    transform: scale(1);
+  }
+  .pip,
+  .game-world i {
+    position: absolute;
+    animation: float-pip 5.5s ease-in-out alternate infinite;
+    rotate: 22deg;
+  }
+  .pip span {
+    font-size: clamp(26px, 2.65vw, 40px);
+    width: 1.6em;
+    height: 2.28em;
+  }
+  .pip0 {
+    right: 77%;
+    top: 17%;
+  }
+  .pip1 {
+    right: 62%;
+    top: 32%;
+    rotate: -30deg;
+    animation-delay: -2s;
+  }
+  .pip2 {
+    right: 73%;
+    top: 68%;
+    rotate: -18deg;
+    animation-delay: -4s;
+  }
+  .pip3 {
+    right: 52%;
+    top: 74%;
+    animation-delay: -3s;
+  }
+  .pip1 span,
+  .pip3 span {
+    font-size: clamp(17px, 1.85vw, 26px);
+  }
+  .game-world i {
+    width: 12px;
+    height: 12px;
+    border: 2px solid currentColor;
+    right: 86%;
+    top: 55%;
+    box-shadow: 0 0 14px currentColor;
+  }
+  .game-world i:nth-last-child(2) {
+    right: 46%;
+    top: 10%;
+    animation-delay: -2s;
+    border-radius: 50%;
+  }
+  .game-world i:last-child {
+    top: 85%;
+    right: 84%;
+    animation-delay: -3s;
+  }
+  @keyframes float-pip {
+    from {
+      transform: translateY(-10px) rotateY(-27deg);
+    }
+    to {
+      transform: translateY(12px) rotateY(20deg);
+    }
+  }
+
+  .disciplines:not(:has(.build:hover, .build :focus-visible)) .signal,
+  .disciplines:not(:has(.play:hover, .play :focus-visible)) .game-world :is(.pip, i) {
+    animation-play-state: paused;
+  }
+  .disciplines {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: clamp(16px, 3vw, 55px);
+    position: relative;
+    isolation: isolate;
+    grid-column: 1/-1;
+    padding-inline: clamp(14px, 2.4vw, 36px);
+  }
+
+  .identity {
+    width: fit-content;
+    max-width: 100%;
+    transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  .identity.play {
+    text-align: right;
+    justify-self: end;
+    align-items: flex-end;
+  }
+  .identity:is(:hover, :has(:focus-visible)) {
+    transform: scale(1.04);
+  }
+  .identity .kicker:after {
+    content: "";
+    height: 1px;
+    width: 54px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0.8;
+  }
+  .identity.play .kicker {
+    flex-direction: row-reverse;
+  }
+  .identity.play .kicker:after {
+    transform: rotate(180deg);
+  }
+
+  .identity h2 {
+    font-size: clamp(42px, min(5.28vw, 8.6svh), 78px);
+    font-weight: 650;
+    line-height: 1.01;
+    letter-spacing: -0.055em;
+    margin: clamp(14px, 2.45svh, 21px) 0 clamp(16px, 2.6svh, 24px);
+  }
+  :lang(tr) .identity h2 {
+    font-size: clamp(40px, min(4.95vw, 8.2svh), 74px);
+  }
+  .identity h2 span {
+    display: block;
+  }
+  .identity p {
+    max-width: min(22em, 34vw);
+    font-size: clamp(15px, 1.14vw, 19px);
+    line-height: 1.67;
+    color: var(--muted);
+    font-weight: 500;
+    text-wrap: balance;
+    padding-bottom: clamp(20px, 3.6svh, 33px);
+  }
+}
+@media (min-width: 760px) and (max-height: 800px) {
+  .hero {
+    padding-block: calc(var(--bar) + 18px) 16px;
+  }
+  .identity .action {
+    min-height: 46px;
+  }
+}
+@media (min-width: 760px) and (max-width: 1000px) {
+  .grid-world code:last-child {
+    left: 59%;
+  }
+  .pip3 {
+    right: 60%;
+    top: 80%;
+  }
+  .pip2 {
+    top: 61%;
+    right: 78%;
+  }
+  .pip1 {
+    right: 65%;
+    top: 36%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .identity:is(:hover, :has(:focus-visible)) {
+    transform: none;
+  }
+}

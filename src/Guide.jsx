@@ -285,7 +285,8 @@ export default function Guide({ tr, lang, go, open, close, visit, current, Downl
                         {answer(topic)}
                         {reopen ? (
                           <button onClick={() => ask(tr ? "Kaydı yeniden aç" : "Reopen ticket")}>
-                            {tr ? "Kaydı yeniden aç" : "Reopen ticket"} ↗
+                            {tr ? "Kaydı yeniden aç" : "Reopen ticket"}{" "}
+                            <LuArrowUpRight aria-hidden="true" />
                           </button>
                         ) : (
                           <button onClick={() => go(id, item)}>

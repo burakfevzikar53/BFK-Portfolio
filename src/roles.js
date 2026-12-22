@@ -6,7 +6,6 @@ export const roles = {
     label: t("Genel görünüm", "General view"),
     skills: ["Java", "Spring Boot", "React", "Kafka", "Unity", "C#"],
     order: [4, 0, 1, 2, 3, 5],
-    angle: 0,
   },
   backend: {
     label: t("Backend Developer", "Backend Developer"),
@@ -15,6 +14,10 @@ export const roles = {
       "TOBi’de Java ve Spring Boot ile servisler geliştiriyorum. Önbelleği Redis’ten Hazelcast’e taşıdık.",
       "I build Java and Spring Boot services for TOBi and helped migrate the cache from Redis to Hazelcast.",
     ),
+    mobileHero: t(
+      "TOBi için Java ve Spring Boot ile servisler geliştiriyorum.",
+      "I build TOBi services with Java and Spring Boot.",
+    ),
     hero: t(
       "TOBi’nin sohbet ve sesli yanıt servislerini Java ve Spring Boot ile geliştiriyorum.",
       "I build Java and Spring Boot services for TOBi’s chat and voice channels.",
@@ -22,7 +25,6 @@ export const roles = {
     skills: ["Java", "Spring Boot", "Kafka", "Hazelcast", "Redis", "SQL"],
     category: 2,
     order: [4, 2, 5, 0, 1, 3],
-    angle: 0.57,
   },
   fullstack: {
     label: t("Full Stack Developer", "Full Stack Developer"),
@@ -31,6 +33,10 @@ export const roles = {
       "TOBi’nin React’ten Next.js’e geçişini yönettim. WebSocket üzerinden çalışan sohbet ve sesli yanıt simülatörü geliştirdim.",
       "I led TOBi’s move from React to Next.js and built a WebSocket simulator for chat and voice flows.",
     ),
+    mobileHero: t(
+      "TOBi’de Java servisleri ve React arayüzleri geliştiriyorum.",
+      "I build Java services and React interfaces for TOBi.",
+    ),
     hero: t(
       "TOBi’de servislerden React ve Next.js arayüzlerine kadar ürünün iki tarafında da çalışıyorum.",
       "I work across TOBi’s services and its React and Next.js interfaces.",
@@ -38,7 +44,6 @@ export const roles = {
     skills: ["Java", "Spring Boot", "React", "Next.js", "WebSocket", "SQL"],
     category: 2,
     order: [3, 4, 2, 0, 5, 1],
-    angle: 0.1,
   },
   frontend: {
     label: t("Frontend Developer", "Frontend Developer"),
@@ -47,6 +52,10 @@ export const roles = {
       "TOBi’nin web arayüzünü Next.js’e taşıyan çalışmayı yönettim. Cloviz’de React Native ile mobil oyun deneyimi geliştirdim.",
       "I led TOBi’s frontend migration to Next.js and worked on the React Native experience for Cloviz.",
     ),
+    mobileHero: t(
+      "TOBi’nin React’ten Next.js’e geçişini yönettim.",
+      "I led TOBi’s migration from React to Next.js.",
+    ),
     hero: t(
       "TOBi’nin React’ten Next.js’e geçişini yönettim ve bir WebSocket simülatörü geliştirdim.",
       "I led TOBi’s React to Next.js migration and built a WebSocket simulator.",
@@ -54,7 +63,6 @@ export const roles = {
     skills: ["React", "Next.js", "React Native", "TypeScript", "WebSocket"],
     category: 3,
     order: [3, 0, 4, 1, 2, 5],
-    angle: 0.32,
   },
   ai: {
     label: t("AI Engineer", "AI Engineer"),
@@ -63,6 +71,10 @@ export const roles = {
       "TARS pilot ekibinde kod analizi, dokümantasyon ve test senaryoları için ajanlar geliştirdim.",
       "I built agents for code analysis, documentation and test scenarios on the TARS pilot team.",
     ),
+    mobileHero: t(
+      "TARS için kodu inceleyen ve test yazan ajanlar geliştirdim.",
+      "I built TARS agents to review code and write tests.",
+    ),
     hero: t(
       "TARS için kodu inceleyen, derleme hatalarını analiz eden ve testler hazırlayan ajanlar geliştirdim.",
       "I built TARS agents for code analysis, build diagnostics and test generation.",
@@ -70,13 +82,16 @@ export const roles = {
     skills: ["AI Agents", "LLM", "MCP", "Prompt Engineering", "Chatbot"],
     category: 4,
     order: [1, 4, 0, 3, 2, 5],
-    angle: -0.06,
   },
   game: {
     label: t("Game Developer", "Game Developer"),
     summary: t(
       "Bloom Games’in kurucu ortağıyım. Cloviz’de çok oyunculu sistemler ve botlar, Fusion Dungeon’da Unity ile oyun mekanikleri geliştirdim.",
       "I co-founded Bloom Games, built multiplayer features and bots for Cloviz and worked on Unity mechanics for Fusion Dungeon.",
+    ),
+    mobileHero: t(
+      "Cloviz ve Fusion Dungeon için oyun mekanikleri tasarlıyorum.",
+      "I build game mechanics for Cloviz and Fusion Dungeon.",
     ),
     hero: t(
       "Bloom Games’te Cloviz’in çok oyunculu sistemlerini ve Fusion Dungeon’ın mekaniklerini geliştirdim.",
@@ -85,7 +100,6 @@ export const roles = {
     skills: ["Unity", "C#", "React Native", "WebSocket", "Game AI"],
     category: 0,
     order: [4, 3, 2, 0, 1, 5],
-    angle: -0.57,
   },
 };
 export function readRole(url) {

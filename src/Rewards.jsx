@@ -23,8 +23,8 @@ const badges = {
   secret: [
     "Secret Hunter",
     "Sır avcısı",
-    "Hint: the dual core likes three quick taps",
-    "İpucu: Çift çekirdeğe art arda üç kez dokun",
+    "Hint: tap the profile photo three times",
+    "İpucu: Profil fotoğrafına art arda üç kez dokun",
   ],
 };
 function read() {

@@ -1,19 +1,16 @@
-import React, { useEffect, useRef, useState } from "react";
-import { LuSmartphone } from "react-icons/lu";
-import { pulse, reduced, lowPower } from "./Intro";
-
+import React, { useEffect, useRef } from "react";
 import cardAce from "./images/games/showcase/face-a.webp";
 import cardQueen from "./images/games/showcase/face-q.webp";
 import cardKing from "./images/games/showcase/face-k.webp";
 import cardBack from "./images/games/showcase/cloviz-back.webp";
-export function Worlds({ mode }) {
+export function Worlds() {
   return (
-    <div className={"worlds " + mode} aria-hidden="true">
+    <div className="worlds" aria-hidden="true">
       <div className="grid-world">
         <svg viewBox="0 0 640 680" preserveAspectRatio="none">
           {[
-            "M-10 85H185L240 140H356L475 259H640",
-            "M0 108H172L229 165H342L454 277H640",
+            "M-10 46H185L240 101H356L475 220H640",
+            "M0 68H172L229 125H342L454 237H640",
             "M-5 600H180L265 515H354L435 434H630",
             "M-5 635H175L268 542H376L456 462H639",
             "M8 324H24L44 297V165L83 126",
@@ -25,29 +22,33 @@ export function Worlds({ mode }) {
             </g>
           ))}
           {[
-            [185, 85],
-            [356, 140],
-            [342, 165],
+            [185, 46],
+            [356, 101],
+            [342, 125],
             [265, 515],
             [376, 542],
             [44, 297],
             [525, 130],
           ].map(([x, y]) => (
-            <circle key={x} cx={x} cy={y} r="4" />
+            <circle
+              key={x}
+              cx={x}
+              cy={y}
+              r="1"
+              vectorEffect="non-scaling-stroke"
+              stroke="currentColor"
+              strokeWidth="5"
+            />
           ))}
-          <text x="90" y="65">
-            socket.connect()
-          </text>
-          <text x="82" y="576">
-            await response.json()
-          </text>
         </svg>
+        <code>socket.connect()</code>
+        <code>await response.json()</code>
       </div>
       <div className="game-world">
         {[cardBack, cardQueen, cardAce, cardKing].map((icon, i) => (
           <div key={icon} className={"pip pip" + i}>
             <span>
-              <img src={icon} alt="" draggable="false" />
+              <img src={icon} loading="lazy" alt="" draggable="false" />
             </span>
           </div>
         ))}
@@ -59,118 +60,69 @@ export function Worlds({ mode }) {
   );
 }
 
-export function Tilt({ tr, control }) {
-  const [status, set] = useState("off");
-  const timeout = useRef();
-  const active = status === "waiting" || status === "on";
-  useEffect(() => {
-    if (!active) return;
-    let base;
-    function sample(e) {
-      if (e.gamma == null || e.beta == null) return;
-      if (!base) {
-        base = e;
-        clearTimeout(timeout.current);
-        set("on");
-      }
-      const clamp = (x) => Math.min(1, Math.max(-1, x / 28));
-      const angle = ((window.screen.orientation?.angle || 0) * Math.PI) / 180;
-      const x = clamp(e.gamma - base.gamma),
-        y = clamp(e.beta - base.beta);
-      control.current.tilt = [
-        x * Math.cos(angle) + y * Math.sin(angle),
-        y * Math.cos(angle) - x * Math.sin(angle),
-      ];
-    }
-    const state = control.current;
-    timeout.current = setTimeout(() => set("unavailable"), 3600);
-    window.addEventListener("deviceorientation", sample);
-    return () => {
-      clearTimeout(timeout.current);
-      state.tilt = null;
-      window.removeEventListener("deviceorientation", sample);
-    };
-  }, [active, control]);
-  async function toggle() {
-    if (active) {
-      set("off");
-      return;
-    }
-    try {
-      const sensor = window.DeviceOrientationEvent;
-      if (!sensor || !window.isSecureContext) {
-        set("unavailable");
-        return;
-      }
-      if (sensor.requestPermission && (await sensor.requestPermission()) !== "granted") {
-        set("unavailable");
-        return;
-      }
-      set("waiting");
-      pulse();
-    } catch {
-      set("unavailable");
-    }
+// Static landscape drawn at display resolution. No per-frame particle loop.
+function landscape(canvas) {
+  if (!canvas.clientWidth || !canvas.clientHeight) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight,
+    scale = Math.min(2, window.devicePixelRatio);
+  canvas.width = w * scale;
+  canvas.height = h * scale;
+  ctx.scale(scale, scale);
+  let seed = 392;
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const hue = ctx.createLinearGradient(0, 0, w, 0);
+  hue.addColorStop(0, "#318aff");
+  hue.addColorStop(0.35, "#4b91ff");
+  hue.addColorStop(0.6, "#8761ff");
+  hue.addColorStop(1, "#bc64ff");
+  ctx.strokeStyle = hue;
+  ctx.fillStyle = hue;
+  for (let i = 0; i < (w * h) / 1650; i++) {
+    const x = random() * w,
+      y = random() * h,
+      size = random() ** 5 * 1.45 + 0.35;
+    ctx.globalAlpha = random() * 0.77 + 0.12;
+    ctx.beginPath();
+    ctx.arc(x, y, size, 0, Math.PI * 2);
+    ctx.fill();
   }
-  if (!navigator.maxTouchPoints || reduced()) return null;
-  const labels = tr
-    ? { off: "Eğim", waiting: "Bekleniyor…", on: "Eğim açık", unavailable: "Sensör yok · Sürükle" }
-    : { off: "Tilt", waiting: "Waiting…", on: "Tilt on", unavailable: "No sensor · Drag" };
-  return (
-    <button className="tilt" aria-pressed={active} onClick={toggle}>
-      <LuSmartphone />
-      {labels[status]}
-    </button>
-  );
+  for (let j = 0; j < 58; j++) {
+    const z = j / 57;
+    ctx.lineWidth = 0.65;
+    ctx.globalAlpha = (1 - z ** 0.48) * 0.49 + 0.028;
+    ctx.beginPath();
+    for (let px = 0; px <= w + 3; px += 3) {
+      const x = px / w;
+      const wave =
+        Math.sin(x * 16 + z * 5 - 0.7) * 0.041 +
+        Math.cos(x * 8 - z * 4) * 0.048 +
+        Math.sin(x * 24 - z * 3) * 0.013;
+      const y =
+        0.756 + 0.17 * Math.sin(x * Math.PI) + z * 0.19 - wave * (0.7 + 0.3 * Math.cos(x * 6));
+      ctx.lineTo(px, y * h);
+      if ((px + 3 * j) % 39 === 0 && j % 2 === 0) ctx.fillRect(px - 1, y * h - 1, 1.85, 1.85);
+    }
+    ctx.stroke();
+  }
 }
 
-export function useWorlds(visit, select, initialAngle = 0) {
-  const control = useRef({ tilt: null, angle: initialAngle, pitch: 0 });
-  const [mode, setMode] = useState("");
-  const [stars, setStars] = useState(false);
-  const taps = useRef([]);
-  const timers = useRef({});
+export function Sky() {
+  const ref = useRef(null);
   useEffect(() => {
-    const refs = timers.current;
-    const cancel = () => {
-      clearTimeout(refs.zoom);
-      clearTimeout(refs.clear);
-      setMode("");
-    };
-    window.addEventListener("hashchange", cancel);
+    const canvas = ref.current;
+    let frame;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => landscape(canvas));
+    });
+    observer.observe(canvas);
     return () => {
-      window.removeEventListener("hashchange", cancel);
-      Object.values(refs).forEach(clearTimeout);
+      observer.disconnect();
+      cancelAnimationFrame(frame);
     };
   }, []);
-  function enter(e, gaming) {
-    if (e.ctrlKey || e.shiftKey || e.metaKey || e.altKey || e.button !== 0) return;
-    pulse();
-    select(gaming);
-    if (reduced() || lowPower) return;
-    e.preventDefault();
-    setMode((gaming ? "gaming" : "engineering") + " zoom");
-    const refs = timers.current;
-    clearTimeout(refs.zoom);
-    clearTimeout(refs.clear);
-    refs.zoom = setTimeout(() => {
-      const hash = gaming ? "#games" : "#projects";
-      if (window.location.hash !== hash) window.history.pushState(null, "", hash);
-      document.getElementById("work").scrollIntoView({ behavior: "instant" });
-      document.querySelector('.switch [aria-pressed="true"]')?.focus({ preventScroll: true });
-      setMode(gaming ? "gaming arrival" : "engineering arrival");
-      refs.clear = setTimeout(() => setMode(""), 480);
-    }, 450);
-  }
-  function tap() {
-    const now = performance.now();
-    taps.current = taps.current.filter((t) => now - t < 1200).concat(now);
-    if (taps.current.length >= 3) {
-      taps.current = [];
-      setStars((x) => !x);
-      visit("secret");
-      return true;
-    }
-  }
-  return { mode, control, enter, tap, stars };
+  return <canvas className="sky" ref={ref} aria-hidden="true" />;
 }

@@ -2,6 +2,11 @@ import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
 import {
   LuArrowUpRight,
   LuSearch,
+  LuHouse,
+  LuLayers,
+  LuUserRound,
+  LuBriefcaseBusiness,
+  LuChevronRight,
   LuCheck,
   LuMail,
   LuCopy,
@@ -18,6 +23,7 @@ import {
 import { FaWhatsapp } from "react-icons/fa";
 import { useLanguage } from "./context/LanguageContext";
 import { useTheme } from "./context/ThemeContext";
+import BrandGlyph from "./BrandGlyph";
 import Hero, { Socials } from "./Hero";
 import Work from "./Work";
 import Guide from "./Guide";
@@ -34,6 +40,9 @@ import "./GameGallery.css";
 import "./Contact.css";
 import "./Interactive.css";
 import "./Architecture.css";
+import "./Hero.css";
+import "./Worlds.css";
+import "./SplitShowcase.css";
 import Intro from "./Intro";
 import { Toast, Trophy, useJourney } from "./Rewards";
 
@@ -85,17 +94,30 @@ function Header({ tr, journey, search }) {
       bar.style.setProperty("--y", text.offsetTop + text.offsetHeight + 11 + "px");
       bar.style.setProperty("--length", text.offsetWidth + "px");
     }
-    place();
-    const observer = new ResizeObserver(place);
-    observer.observe(bar);
-    for (const item of bar.children) observer.observe(item);
-    observer.observe(link.firstElementChild);
-    window.addEventListener("resize", place);
-    return () => {
+    // Only the desktop underline follows the measured label.
+    const desktop = window.matchMedia("(min-width: 891px)");
+    let frame;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(place);
+    });
+    function sync() {
       observer.disconnect();
-      window.removeEventListener("resize", place);
+      cancelAnimationFrame(frame);
+      if (!desktop.matches) return;
+      place();
+      observer.observe(bar);
+      for (const item of bar.children) observer.observe(item);
+      observer.observe(link.firstElementChild);
+    }
+    sync();
+    desktop.addEventListener("change", sync);
+    return () => {
+      desktop.removeEventListener("change", sync);
+      observer.disconnect();
+      cancelAnimationFrame(frame);
     };
-  }, [active, highlight, tr, menu]);
+  }, [active, highlight, tr]);
   useEffect(() => {
     if (!menu) return;
     function outside(e) {
@@ -105,11 +127,11 @@ function Header({ tr, journey, search }) {
     return () => document.removeEventListener("pointerdown", outside);
   }, [menu]);
   const sections = {
-    home: tr ? "Ana sayfa" : "Home",
-    work: tr ? "Projeler" : "Work",
-    about: tr ? "Hakkımda" : "About",
-    experience: tr ? "Deneyim" : "Experience",
-    contact: tr ? "İletişim" : "Contact",
+    home: [LuHouse, tr ? "Ana sayfa" : "Home"],
+    work: [LuLayers, tr ? "Projeler" : "Work"],
+    about: [LuUserRound, tr ? "Hakkımda" : "About"],
+    experience: [LuBriefcaseBusiness, tr ? "Deneyim" : "Experience"],
+    contact: [LuMail, tr ? "İletişim" : "Contact"],
   };
   useEffect(() => {
     function update() {
@@ -138,14 +160,7 @@ function Header({ tr, journey, search }) {
       <div className="top-inner">
         <a aria-label="Burak Fevzi Kar" className="brand" href="#home" onClick={() => open(false)}>
           <svg width="75" height="30" viewBox="0 0 86 32" aria-hidden="true">
-            <g fill="currentColor" transform="translate(6 2) skewX(-11)">
-              <path
-                fillRule="evenodd"
-                d="M0 0H16Q28 0 22 12L20 14Q25 16 23 22Q22 28 14 28H0ZM7 6V11H14Q19 8 15 6ZM7 17V22H14Q19 19 15 17Z"
-              />
-              <path d="M26 0H48V6H33V11H46V17H33V28H26ZM50 0H57V11L67 0H76L63 14L75 28H65L57 18V28H50Z" />
-              <circle cx="80" cy="24.5" r="3.6" fill="#8f79ff" />
-            </g>
+            <BrandGlyph />
           </svg>
           <span>Burak Fevzi Kar</span>
         </a>
@@ -156,7 +171,7 @@ function Header({ tr, journey, search }) {
           onPointerLeave={() => setHighlight("")}
           onBlur={() => setHighlight("")}
         >
-          {Object.entries(sections).map(([id, title]) => (
+          {Object.entries(sections).map(([id, [Icon, title]]) => (
             <a
               key={id}
               href={"#" + id}
@@ -170,7 +185,11 @@ function Header({ tr, journey, search }) {
               }}
               aria-current={active === id ? "location" : undefined}
             >
-              <span>{title}</span>
+              <span>
+                <Icon aria-hidden="true" />
+                {title}
+              </span>
+              <LuChevronRight aria-hidden="true" />
             </a>
           ))}
           <button
@@ -537,7 +556,14 @@ export default function App() {
       {journey.intro && <Intro tr={tr} finish={journey.finish} />}
       <Toast tr={tr} id={journey.current} />
       <main data-role={role}>
-        <Hero key={role} role={role} go={go} visit={journey.visit} tr={tr} select={select} />
+        <Hero
+          DownloadCV={DownloadCV}
+          key={role}
+          role={role}
+          go={go}
+          visit={journey.visit}
+          tr={tr}
+        />
         <Work
           key={selection.serial}
           role={role}

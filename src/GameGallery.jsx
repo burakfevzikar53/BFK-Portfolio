@@ -19,33 +19,8 @@ import storm from "./images/games/showcase/stormcaller.webp";
 import siege from "./images/games/showcase/siege-warden.webp";
 import knight from "./images/games/showcase/knight.webp";
 import ghost from "./images/games/showcase/ghost.webp";
-import en_table from "./images/games/showcase/en-table.webp";
-import en_lobby from "./images/games/showcase/en-lobby.webp";
-import en_guide from "./images/games/showcase/en-guide.webp";
-import en_daily from "./images/games/showcase/en-daily.webp";
-import en_scores from "./images/games/showcase/en-scores.webp";
-import tr_table from "./images/games/showcase/tr-table.webp";
-import tr_lobby from "./images/games/showcase/tr-lobby.webp";
-import tr_guide from "./images/games/showcase/tr-guide.webp";
-import tr_daily from "./images/games/showcase/tr-daily.webp";
-import tr_scores from "./images/games/showcase/tr-scores.webp";
+import { screens } from "./clovizScreens";
 
-const screens = {
-  tr: [
-    [tr_table, "Oyun masası"],
-    [tr_lobby, "Lobi"],
-    [tr_guide, "Öğretici"],
-    [tr_daily, "Günlük ödül"],
-    [tr_scores, "Podyum"],
-  ],
-  en: [
-    [en_table, "Game table"],
-    [en_lobby, "Lobby"],
-    [en_guide, "Queen ability"],
-    [en_daily, "Daily reward"],
-    [en_scores, "Scoreboard"],
-  ],
-};
 const characters = [
   [knight, "Dark Knight"],
   [guardian, "Arcane Guardian"],
